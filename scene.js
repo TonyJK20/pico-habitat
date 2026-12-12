@@ -156,7 +156,7 @@ function playEntry() {
   walk.targetX = Math.min(bounds.maxX - 8, Math.max(bounds.minX + 8, W * 0.46));
   walk.targetY = walk.y;
   walk.pause = 0;
-  say(entryLine, 2.2);
+  say(entryLine, 3.4);
   entryLine = "I jumped into the meadow!";
   cue("hop");
 }
@@ -176,10 +176,13 @@ function tuckAway() {
 }
 function wakeFromCable() {
   meadow.activity = "wander";
+  const lines = typeof greetRoom === "function" && scenePet ? greetRoom(scenePet) : ["The cable's back."];
+  meadow.queue = lines.slice(1);
   if (floating) {
     appearDesktop();
-    say("The cable's back!", 2.2);
-  } else jumpIntoMeadow("The cable's back!");
+    say(lines[0], 2.6);
+    meadow.queue = [];
+  } else jumpIntoMeadow(lines[0]);
   cue("connect");
 }
 function vanishDesktop() {

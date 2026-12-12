@@ -4,8 +4,8 @@
 const meadow = {
   time: 0, activity: "wander", until: 0, nextOuting: 4, nextNap: 95,
   nextChat: 14, nextTrip: "chase", findIndex: 0, item: null,
-  pointer: null, excitedUntil: 0, message: "", messageUntil: 0,
-  lastJoke: -1, returnPending: false
+  pointer: null, excitedUntil: 0,   message: "", messageUntil: 0, queue: [],
+  lastJoke: -1, lastThought: "", returnPending: false
 };
 const finds = [
   {sprite: "acorn", line: "A tiny hat! Where’s the tiny head?"},
@@ -52,10 +52,8 @@ function syncMeadow(previous, current) {
       // On the desktop the pet naps wherever it already is.
       if ((!previous || world.napEnd) && !floating) Object.assign(walk, shadeSpot());
       meadow.pointer = null;
-    } else {
-      if (!previous) meadow.nextOuting = meadow.time + 4;
-      say(previous ? "I dreamed I was a much taller tree." : "Hello, big world!");
-    }
+    } else if (previous) say("I dreamed I was a much taller tree.");
+    else meadow.nextOuting = meadow.time + 4;
   }
 }
 function setPointer(event) {
@@ -234,14 +232,20 @@ function explore(seconds) {
       return false;
     }
     default:
-      if (now >= meadow.nextChat && now >= meadow.messageUntil) {
-        const offset = 1 + Math.floor(Math.random() * (idleJokes.length - 1));
-        meadow.lastJoke = (meadow.lastJoke + offset) % idleJokes.length;
-        if (Number.isFinite(mac.battery) && mac.battery < 20 && !mac.onAC)
-          say("Your Mac is hungrier than I am.");
-        else if (mac.idle > 90) say("I’ve been promoted to keyboard supervisor.");
-        else say(idleJokes[meadow.lastJoke]);
-        meadow.nextChat = now + 16 + Math.random() * 12;
+      if (meadow.queue.length && now >= meadow.messageUntil) {
+        say(meadow.queue.shift(), 3.6);
+        meadow.nextChat = now + 10;
+        return wander(seconds);
+      }
+      if (now >= meadow.nextChat && now >= meadow.messageUntil && !meadow.queue.length) {
+        const thought = typeof think === "function" ? think(scenePet, mac) : null;
+        if (thought) say(thought, 4);
+        else {
+          const offset = 1 + Math.floor(Math.random() * (idleJokes.length - 1));
+          meadow.lastJoke = (meadow.lastJoke + offset) % idleJokes.length;
+          say(idleJokes[meadow.lastJoke]);
+        }
+        meadow.nextChat = now + 18 + Math.random() * 14;
       }
       return wander(seconds);
   }
