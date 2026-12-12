@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed"><link rel="icon" href="data:,">
+  <title>Pico · Desk pet</title><link rel="stylesheet" href="style.css">
+  <script src="meadow.js" defer></script><script src="scene.js" defer></script><script src="serial_transport.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><canvas data-icon="sprout" width="16" height="16" aria-hidden="true"></canvas>
+    <h1><span id="pet-name">Pico</span>’s habitat</h1>
+    <button id="edit" class="edit" disabled aria-label="Rename pet" title="Rename pet"><canvas data-icon="pencil" width="16" height="16"></canvas></button>
+  </div>
+  <div class="header-actions"><span id="connection" class="connection" role="status">Looking for USB</span>
+    <button id="connect-usb" class="book-button mini-button" type="button" hidden>Connect USB</button>
+    <button id="float-pet" class="book-button mini-button" type="button">Float Mini-Pet</button>
+    <button id="sound" class="edit" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off"><canvas id="sound-icon" data-icon="quiet" width="16" height="16"></canvas></button>
+    <button id="journal-button" class="book-button"><canvas data-icon="book" width="16" height="16"></canvas>Field journal</button></div>
+</div></header>
+<main>
+  <section class="console" aria-label="Pet habitat and care controls">
+    <div class="screen">
+      <canvas id="habitat" width="288" height="152" role="img" aria-label="Pico’s pixel-art habitat"></canvas>
+      <div class="world-label"><span class="place" id="place">Fern Meadow</span><span id="world-clock"></span></div>
+      <div id="mood" class="speech" role="status">Looking for Pico…</div>
+      <div id="pip-card" hidden>
+        <p>Pico is in the mini window.</p>
+        <button id="pip-return" type="button">Return to Habitat</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+    </div>
+    <div class="care">
+      <button id="feed" disabled><canvas data-icon="berry" width="16" height="16"></canvas>Feed</button>
+      <button id="pet" disabled><canvas data-icon="heart" width="16" height="16"></canvas>Pet</button>
+      <button id="rest" disabled><canvas id="rest-icon" data-icon="moon" width="16" height="16"></canvas><span id="rest-label">Sleep</span></button>
+      <button id="explore" disabled><canvas data-icon="map" width="16" height="16"></canvas>Explore</button>
+    </div>
+  </section>
+  <section class="ribbon" aria-label="Pet journal summary">
+    <div><label for="happy">Happiness</label><progress id="happy" max="100"></progress><span id="happy-score">—</span></div>
+    <div><label for="hungry">Hunger</label><progress id="hungry" max="100"></progress><span id="hunger-score">—</span></div>
+    <div><span id="level">—</span><strong id="stage">Awaiting Pico</strong></div>
+    <div><span>Age</span><strong id="age">—</strong></div>
+    <div><span>Chip</span><strong id="temp">—</strong></div>
+  </section>
+</main>
+<dialog id="trails"><div class="dialog-head"><h2>Trail map</h2><button class="close" aria-label="Close trail map">×</button></div>
+  <p id="trip-status" role="status"></p><div id="routes" class="routes"></div>
+</dialog>
+<dialog id="journal"><div class="dialog-head"><h2>Field journal</h2><button class="close" aria-label="Close field journal">×</button></div>
+  <nav class="pages" aria-label="Journal pages"><button data-page="satchel">Satchel</button><button data-page="growth">Growth</button><button data-page="device">Device</button></nav>
+  <section id="satchel"><p id="journal-note" hidden>Browser journal — saved in this browser only, not on the XIAO.</p><h3>Collected treasures</h3><div id="bag"></div><h3>Wear an accessory</h3><div id="wardrobe" class="choices"></div><p id="last-find"></p></section>
+  <section id="growth" hidden><h3 id="growth-stage"></h3><p id="next-stage"></p><div id="paths" class="choices"></div></section>
+  <section id="device" hidden><dl><dt>Board</dt><dd>XIAO ESP32-C3</dd><dt>USB port</dt><dd id="port">—</dd><dt>Journal</dt><dd id="journal-home">This computer</dd><dt>Mac battery</dt><dd id="battery">—</dd><dt>Mac idle time</dt><dd id="idle">—</dd><dt>Local time</dt><dd id="clock">—</dd></dl></section>
+</dialog>
+<dialog id="rename"><form id="name-form"><h2>Rename your pet</h2>
+  <label for="new-name">Pet name</label><input id="new-name" required maxlength="16" autocomplete="off" aria-describedby="name-hint">
+  <p id="name-hint">Use up to 16 letters, numbers, spaces or hyphens.</p>
+  <div><button type="button" id="cancel">Cancel</button><button type="submit">Save name</button></div>
+</form></dialog>
+</body></html>
